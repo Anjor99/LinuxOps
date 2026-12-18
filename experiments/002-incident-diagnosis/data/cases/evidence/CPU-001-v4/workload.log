@@ -1,0 +1,8 @@
+incident=CPU-001
+parent_pid=1043
+workers=2
+duration_seconds=30
+worker_pid=1045 iterations=553118332
+worker_pid=1046 iterations=553485264
+elapsed_seconds=30.01
+workload_completed=true

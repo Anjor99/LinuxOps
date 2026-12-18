@@ -52,6 +52,8 @@ mlruns/
 
 # Logs
 *.log
+# Keep raw experiment evidence logs
+!experiments/002-incident-diagnosis/data/cases/evidence/**/*.log
 logs/
 
 # OS and editor
