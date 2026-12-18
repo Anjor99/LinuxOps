@@ -1,0 +1,10 @@
+{
+  "case_id": "CPU-001",
+  "collector_version": "4",
+  "environment": "Ubuntu 24.04 on WSL2",
+  "logical_cpus": 16,
+  "baseline_seconds": 10,
+  "recovery_seconds": 20,
+  "interval_seconds": 1,
+  "phase_labels": "Controlled by orchestrator events"
+}
