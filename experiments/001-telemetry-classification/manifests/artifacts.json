@@ -1,0 +1,22 @@
+{
+  "experiment_id": "001",
+  "experiment_name": "telemetry-classification",
+  "dataset": {
+    "source_directory": "E:/Projects/LinuxOps66/linux-ofp-dataset/prepared",
+    "files": [
+      "train.jsonl",
+      "validation.jsonl",
+      "test.jsonl",
+      "report.json"
+    ]
+  },
+  "model_artifacts": {
+    "source_directory": "E:/Projects/LinuxOps66/linux-ofp-dataset/artifacts/extracted",
+    "type": "LoRA adapter",
+    "base_model": "google/gemma-4-31B-it"
+  },
+  "preservation": {
+    "original_files_modified": false,
+    "copied_into_new_repository": false
+  }
+}
