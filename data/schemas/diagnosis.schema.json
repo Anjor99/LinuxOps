@@ -1,0 +1,375 @@
+﻿
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linuxops.dev/schemas/diagnosis.schema.json",
+  "title": "LinuxOps Incident Diagnosis",
+  "description": "Structured causal diagnosis of a Linux incident, including root causes, contributing factors, causal relationships, confidence, and supporting evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "diagnosis_id",
+    "status",
+    "summary",
+    "root_causes",
+    "contributing_factors",
+    "causal_relationships",
+    "confidence"
+  ],
+  "properties": {
+    "diagnosis_id": {
+      "type": "string",
+      "pattern": "^DGN-[A-Z0-9-]+$",
+      "description": "Stable identifier for this diagnosis."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "probable",
+        "inconclusive",
+        "unknown"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concise explanation of the diagnosed incident or current diagnostic uncertainty."
+    },
+    "incident_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "cpu_saturation",
+        "memory_exhaustion",
+        "disk_capacity",
+        "disk_inode_exhaustion",
+        "io_contention",
+        "service_failure",
+        "network_failure",
+        "dns_failure",
+        "process_failure",
+        "file_descriptor_exhaustion",
+        "permission_failure",
+        "configuration_failure",
+        "multi_cause",
+        "other",
+        "unknown",
+        null
+      ]
+    },
+    "root_causes": {
+      "type": "array",
+      "description": "Underlying conditions identified as the primary causes of the incident.",
+      "items": {
+        "$ref": "#/$defs/causal_node"
+      }
+    },
+    "contributing_factors": {
+      "type": "array",
+      "description": "Conditions that increased the likelihood, severity, or duration of the incident but are not necessarily primary causes.",
+      "items": {
+        "$ref": "#/$defs/causal_node"
+      }
+    },
+    "causal_relationships": {
+      "type": "array",
+      "description": "Directed relationships describing how causes and contributing factors interact.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "relationship_id",
+          "from_node_id",
+          "to_node_id",
+          "relationship_type",
+          "explanation",
+          "confidence",
+          "supporting_evidence"
+        ],
+        "properties": {
+          "relationship_id": {
+            "type": "string",
+            "pattern": "^REL-[A-Z0-9-]+$"
+          },
+          "from_node_id": {
+            "type": "string",
+            "description": "ID of the causal node influencing the next node."
+          },
+          "to_node_id": {
+            "type": "string",
+            "description": "ID of the causal node being influenced."
+          },
+          "relationship_type": {
+            "type": "string",
+            "enum": [
+              "causes",
+              "contributes_to",
+              "enables",
+              "amplifies",
+              "triggers",
+              "correlates_with",
+              "unknown"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "$ref": "#/$defs/confidence"
+          },
+          "supporting_evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence_reference"
+            }
+          }
+        }
+      }
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "description": "Evidence relevant to the overall diagnosis, including observations that support or contradict it.",
+      "items": {
+        "$ref": "#/$defs/evidence_reference"
+      }
+    },
+    "confidence": {
+      "$ref": "#/$defs/confidence"
+    },
+    "alternative_hypotheses": {
+      "type": "array",
+      "description": "Plausible alternative explanations considered during diagnosis.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "status"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "plausible",
+              "supported",
+              "rejected",
+              "unresolved"
+            ]
+          },
+          "rejection_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "supporting_evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence_reference"
+            }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Known gaps, uncertainty, and constraints affecting the diagnosis."
+    },
+    "diagnosed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "diagnosed_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Human annotator, diagnostic agent, or system responsible for producing this diagnosis."
+    }
+  },
+  "$defs": {
+    "causal_node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "description",
+        "category",
+        "mechanism",
+        "confidence",
+        "supporting_evidence"
+      ],
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "pattern": "^CAUSE-[A-Z0-9-]+$",
+          "description": "Stable identifier referenced by causal relationships."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Description of the underlying condition."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "resource_exhaustion",
+            "process_contention",
+            "software_defect",
+            "configuration_error",
+            "hardware_failure",
+            "dependency_failure",
+            "network_condition",
+            "permission_issue",
+            "capacity_limitation",
+            "external_interference",
+            "other",
+            "unknown"
+          ]
+        },
+        "mechanism": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Explanation of how this condition produces or contributes to the incident."
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "supporting_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_reference"
+          }
+        }
+      }
+    },
+    "evidence_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "relationship",
+        "rationale"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^EVD-[A-Z0-9-]+$",
+          "description": "ID of an evidence record in the parent incident case."
+        },
+        "relationship": {
+          "type": "string",
+          "enum": [
+            "supports",
+            "contradicts",
+            "contextual"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why this observation supports, contradicts, or provides context for the claim."
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "basis"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Optional numerical confidence estimate. Its calibration method should be documented."
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reasoning and evidence supporting this confidence assessment."
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "confirmed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "root_causes": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "confidence": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "low",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

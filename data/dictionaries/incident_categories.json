@@ -1,0 +1,13 @@
+﻿{
+  "categories": [
+    "cpu",
+    "memory",
+    "disk",
+    "io",
+    "service",
+    "network",
+    "process",
+    "system_limits",
+    "configuration"
+  ]
+}
