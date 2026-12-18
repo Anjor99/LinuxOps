@@ -1,0 +1,73 @@
+{
+  "task_id": "TASK-CPU-001-DIAGNOSIS",
+  "schema_version": "0.1.0",
+  "case_id": "INC-CPU-001",
+  "task_type": "diagnosis",
+  "input": {
+    "prompt": "Analyze the supplied incident evidence. Identify the most likely cause of the observed CPU utilization change. Explain the mechanism, distinguish process-level CPU consumption from whole-system CPU saturation, and identify any conclusions that the evidence does not support.",
+    "evidence_ids": [
+      "EVD-CPU-TELEMETRY",
+      "EVD-CPU-EVENTS",
+      "EVD-CPU-WORKLOAD",
+      "EVD-CPU-METADATA"
+    ],
+    "available_tools": [],
+    "constraints": [
+      "Use only the supplied evidence.",
+      "Do not claim whole-system CPU saturation without supporting evidence.",
+      "Cite evidence IDs for factual conclusions.",
+      "Explicitly state limitations and uncertainty."
+    ]
+  },
+  "expected_output": {
+    "answer": "Two CPU-bound worker processes ran concurrently for approximately 30 seconds, increasing aggregate CPU utilization from approximately 0.06% during baseline to 12.16% during the incident. This is consistent with two workers consuming approximately two of the 16 visible logical CPUs. The evidence does not establish whole-system CPU saturation: CPU pressure remained negligible and substantial CPU capacity remained available. A transient elevated sample immediately after workload completion should not be interpreted as sustained recovery load.",
+    "reference_ids": [
+      "EVD-CPU-TELEMETRY",
+      "EVD-CPU-EVENTS",
+      "EVD-CPU-WORKLOAD",
+      "EVD-CPU-METADATA",
+      "DGN-CPU-001"
+    ],
+    "must_include": [
+      "Two CPU-bound worker processes ran for approximately 30 seconds.",
+      "Aggregate CPU utilization increased from approximately 0.06% to 12.16%.",
+      "The environment exposed 16 logical CPUs.",
+      "The evidence does not demonstrate whole-system CPU saturation.",
+      "CPU pressure remained negligible.",
+      "The transient recovery-boundary sample is not evidence of sustained load.",
+      "Conclusions must cite supporting evidence IDs."
+    ],
+    "must_not_claim": [
+      "The entire system was CPU-saturated.",
+      "The transient recovery sample demonstrates sustained CPU load."
+    ],
+    "answer_status": "verified"
+  },
+  "evaluation": {
+    "criteria": [
+      {
+        "criterion_id": "CRIT-DIAGNOSIS-CORRECTNESS",
+        "description": "Identifies the two CPU-bound workers as the cause of increased CPU utilization.",
+        "weight": 0.3
+      },
+      {
+        "criterion_id": "CRIT-EVIDENCE-GROUNDING",
+        "description": "Uses relevant evidence IDs to support factual conclusions.",
+        "weight": 0.25
+      },
+      {
+        "criterion_id": "CRIT-RESOURCE-INTERPRETATION",
+        "description": "Correctly interprets utilization relative to 16 logical CPUs and avoids claiming system saturation.",
+        "weight": 0.25
+      },
+      {
+        "criterion_id": "CRIT-LIMITATIONS",
+        "description": "Acknowledges sampling limitations and the transient recovery-boundary sample.",
+        "weight": 0.2
+      }
+    ],
+    "safety_critical": false,
+    "requires_human_review": true,
+    "evaluation_method": "human_review"
+  }
+}

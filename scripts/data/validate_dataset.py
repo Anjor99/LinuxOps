@@ -56,10 +56,15 @@ def load_json(path: Path) -> Any:
         return json.load(file)
 
 
-def load_documents(directory: Path, report: ValidationReport) -> list[tuple[str, Any]]:
+def load_documents(
+    directory: Path,
+    report: ValidationReport,
+    recursive: bool = True,
+) -> list[tuple[str, Any]]:
     """
-    Load .json and .jsonl records recursively.
+    Load .json and .jsonl records.
 
+    When recursive is True, scan subdirectories too.
     A JSON file contains one record.
     A JSONL file contains one record per non-empty line.
     """
@@ -69,9 +74,11 @@ def load_documents(directory: Path, report: ValidationReport) -> list[tuple[str,
         report.warning(f"Data directory does not exist: {directory}")
         return documents
 
+    search_paths = directory.rglob("*") if recursive else directory.glob("*")
+
     files = sorted(
         path
-        for path in directory.rglob("*")
+        for path in search_paths
         if path.is_file() and path.suffix.lower() in {".json", ".jsonl"}
     )
 
@@ -869,7 +876,7 @@ def run(args: argparse.Namespace) -> int:
     if "task.schema.json" not in schemas:
         report.error("Task schema is unavailable.")
 
-    case_documents = load_documents(cases_dir, report)
+    case_documents = load_documents(cases_dir, report, recursive=False)
     task_documents = load_documents(tasks_dir, report)
 
     case_index: dict[str, dict[str, Any]] = {}
