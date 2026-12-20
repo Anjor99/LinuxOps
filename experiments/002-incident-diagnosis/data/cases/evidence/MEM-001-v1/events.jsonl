@@ -1,0 +1,4 @@
+{"event": "collection_started", "timestamp": "2026-12-18T22:20:52.147432+00:00"}
+{"duration_seconds": 30, "event": "workload_started", "memory_mib": 384, "pid": 14977, "timestamp": "2026-12-18T22:21:02.173699+00:00"}
+{"event": "workload_finished", "pid": 14977, "return_code": 0, "timestamp": "2026-12-18T22:21:34.182729+00:00"}
+{"event": "collection_finished", "timestamp": "2026-12-18T22:21:54.183328+00:00"}

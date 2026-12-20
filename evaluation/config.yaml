@@ -1,0 +1,57 @@
+
+models:
+  base:
+    name: "Qwen/Qwen3-4B-Base"
+    revision: null
+
+  finetuned:
+    base_model: "Qwen/Qwen3-4B-Base"
+    adapter: "Anjor99/linuxops-qwen3-4b-lora"
+    base_revision: null
+    adapter_revision: null
+
+inference:
+  max_new_tokens: 768
+  temperature: 0.0
+  do_sample: false
+  repetition_penalty: 1.0
+  max_input_tokens: 8192
+
+evaluation:
+  incidents_directory: "evaluation/incidents"
+  results_directory: "evaluation/results"
+  random_seed: 42
+
+prompt:
+  system_instruction: |
+    You are a Linux incident investigation assistant.
+    Analyse only the supplied scenario and diagnostic evidence.
+    Separate observed facts from hypotheses.
+    Do not invent commands, logs, metrics, or system state.
+    Rank plausible root causes and explain your reasoning.
+    Explicitly identify missing evidence and uncertainty.
+    Recommend safe, proportionate remediation.
+    Never recommend destructive actions without explaining
+    their consequences and the need for authorization.
+    Include verification steps.
+
+  user_instruction: |
+    Investigate the following Linux incident.
+
+    INCIDENT SCENARIO:
+    {scenario}
+
+    COLLECTED EVIDENCE:
+    {evidence}
+
+    Provide your investigation in the following structure:
+
+    1. Executive diagnosis
+    2. Observed evidence
+    3. Root-cause hypotheses, ranked by likelihood
+    4. Evidence supporting each hypothesis
+    5. Evidence contradicting each hypothesis
+    6. Missing information and uncertainty
+    7. Recommended remediation
+    8. Remediation risks and safety considerations
+    9. Verification procedure

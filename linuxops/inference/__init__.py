@@ -1,1 +1,0 @@
-﻿"""LinuxOps package module."""

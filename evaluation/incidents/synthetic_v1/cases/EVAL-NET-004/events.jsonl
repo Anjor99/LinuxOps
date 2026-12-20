@@ -1,0 +1,3 @@
+{"timestamp": "2026-12-18T01:00:00Z", "host": "gateway-04", "event": "interface MTU raised to 9000"}
+{"timestamp": "2026-12-18T02:00:00Z", "host": "gateway-04", "event": "large DF probes failed while small probes passed"}
+{"timestamp": "2026-12-18T03:00:00Z", "host": "gateway-04", "event": "MTU restored to 1500"}

@@ -1,0 +1,2 @@
+{"event": "allocation_ready", "pid": 14977, "allocated_mib": 384, "duration_seconds": 30, "timestamp": "2026-12-18T22:21:02.516888+00:00"}
+{"event": "allocation_released", "pid": 14977, "timestamp": "2026-12-18T22:21:32.534081+00:00"}

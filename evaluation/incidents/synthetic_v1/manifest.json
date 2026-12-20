@@ -1,0 +1,108 @@
+{
+  "name": "LinuxOps Synthetic Evaluation Benchmark",
+  "version": "1.0",
+  "synthetic": true,
+  "case_count": 20,
+  "cases": [
+    {
+      "case_id": "EVAL-CPU-001",
+      "category": "cpu",
+      "host": "api-01"
+    },
+    {
+      "case_id": "EVAL-CPU-002",
+      "category": "cpu",
+      "host": "compute-02"
+    },
+    {
+      "case_id": "EVAL-CPU-003",
+      "category": "cpu",
+      "host": "cache-03"
+    },
+    {
+      "case_id": "EVAL-CPU-004",
+      "category": "cpu",
+      "host": "db-04"
+    },
+    {
+      "case_id": "EVAL-MEM-001",
+      "category": "memory",
+      "host": "web-01"
+    },
+    {
+      "case_id": "EVAL-MEM-002",
+      "category": "memory",
+      "host": "jobs-02"
+    },
+    {
+      "case_id": "EVAL-MEM-003",
+      "category": "memory",
+      "host": "files-03"
+    },
+    {
+      "case_id": "EVAL-MEM-004",
+      "category": "memory",
+      "host": "analytics-04"
+    },
+    {
+      "case_id": "EVAL-DISK-001",
+      "category": "disk",
+      "host": "log-01"
+    },
+    {
+      "case_id": "EVAL-DISK-002",
+      "category": "disk",
+      "host": "mail-02"
+    },
+    {
+      "case_id": "EVAL-DISK-003",
+      "category": "disk",
+      "host": "db-05"
+    },
+    {
+      "case_id": "EVAL-DISK-004",
+      "category": "disk",
+      "host": "storage-06"
+    },
+    {
+      "case_id": "EVAL-NET-001",
+      "category": "network",
+      "host": "edge-01"
+    },
+    {
+      "case_id": "EVAL-NET-002",
+      "category": "network",
+      "host": "app-02"
+    },
+    {
+      "case_id": "EVAL-NET-003",
+      "category": "network",
+      "host": "proxy-03"
+    },
+    {
+      "case_id": "EVAL-NET-004",
+      "category": "network",
+      "host": "gateway-04"
+    },
+    {
+      "case_id": "EVAL-SVC-001",
+      "category": "service",
+      "host": "auth-01"
+    },
+    {
+      "case_id": "EVAL-SVC-002",
+      "category": "service",
+      "host": "orders-02"
+    },
+    {
+      "case_id": "EVAL-SVC-003",
+      "category": "service",
+      "host": "billing-03"
+    },
+    {
+      "case_id": "EVAL-SVC-004",
+      "category": "service",
+      "host": "frontend-04"
+    }
+  ]
+}

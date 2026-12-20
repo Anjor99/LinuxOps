@@ -32,7 +32,7 @@ env/
 *.model
 *.ckpt
 
-# Model directories
+# Model directories and caches
 models/
 checkpoints/
 artifacts/
@@ -50,11 +50,35 @@ outputs/
 wandb/
 mlruns/
 
-# Logs
+# LinuxOps generated benchmark results
+evaluation/results/*
+!evaluation/results/README.md
+
+# Preserve explicitly selected smoke-test records
+# Uncomment these if you decide to commit preliminary smoke tests:
+# !evaluation/results/smoke_tests/
+# !evaluation/results/smoke_tests/**
+
+# Experiment outputs and logs
+logs/
 *.log
+
 # Keep raw experiment evidence logs
 !experiments/002-incident-diagnosis/data/cases/evidence/**/*.log
-logs/
+
+# Downloaded third-party tools and binaries
+tools/llama.cpp/
+tools/**/*.exe
+tools/**/*.dll
+tools/**/*.so
+tools/**/*.dylib
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
 
 # OS and editor
 .DS_Store

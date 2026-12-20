@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-18T01:00:00Z", "host": "files-03", "event": "archive scan started"}
+{"timestamp": "2026-12-18T02:00:00Z", "host": "files-03", "event": "Cached reached 5GB while MemAvailable stayed 3.9GB"}
+{"timestamp": "2026-12-18T03:00:00Z", "host": "files-03", "event": "scan ended"}
+{"timestamp": "2026-12-18T04:00:00Z", "host": "files-03", "event": "cache was reclaimed"}

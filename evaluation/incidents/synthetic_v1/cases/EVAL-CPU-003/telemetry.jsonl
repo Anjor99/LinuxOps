@@ -1,0 +1,6 @@
+{"sample": 1, "timestamp": "2026-12-18T00:00:00Z", "host": "cache-03", "context_switches_per_sec": 18000}
+{"sample": 2, "timestamp": "2026-12-18T01:00:00Z", "host": "cache-03", "context_switches_per_sec": 52000}
+{"sample": 3, "timestamp": "2026-12-18T02:00:00Z", "host": "cache-03", "context_switches_per_sec": 81000}
+{"sample": 4, "timestamp": "2026-12-18T03:00:00Z", "host": "cache-03", "context_switches_per_sec": 79000}
+{"sample": 5, "timestamp": "2026-12-18T04:00:00Z", "host": "cache-03", "context_switches_per_sec": 76000}
+{"sample": 6, "timestamp": "2026-12-18T05:00:00Z", "host": "cache-03", "context_switches_per_sec": 21000}

@@ -1,0 +1,6 @@
+{"sample": 1, "timestamp": "2026-12-18T00:00:00Z", "host": "jobs-02", "worker_rss_mb": 180}
+{"sample": 2, "timestamp": "2026-12-18T01:00:00Z", "host": "jobs-02", "worker_rss_mb": 640}
+{"sample": 3, "timestamp": "2026-12-18T02:00:00Z", "host": "jobs-02", "worker_rss_mb": 1320}
+{"sample": 4, "timestamp": "2026-12-18T03:00:00Z", "host": "jobs-02", "worker_rss_mb": 2180}
+{"sample": 5, "timestamp": "2026-12-18T04:00:00Z", "host": "jobs-02", "worker_rss_mb": 3100}
+{"sample": 6, "timestamp": "2026-12-18T05:00:00Z", "host": "jobs-02", "worker_rss_mb": 3980}

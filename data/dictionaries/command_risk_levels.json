@@ -1,8 +1,0 @@
-﻿{
-  "levels": [
-    "read_only",
-    "low_risk",
-    "state_changing",
-    "destructive"
-  ]
-}

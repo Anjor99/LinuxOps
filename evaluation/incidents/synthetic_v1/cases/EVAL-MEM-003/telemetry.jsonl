@@ -1,0 +1,6 @@
+{"sample": 1, "timestamp": "2026-12-18T00:00:00Z", "host": "files-03", "cached_mb": 1200}
+{"sample": 2, "timestamp": "2026-12-18T01:00:00Z", "host": "files-03", "cached_mb": 1800}
+{"sample": 3, "timestamp": "2026-12-18T02:00:00Z", "host": "files-03", "cached_mb": 2900}
+{"sample": 4, "timestamp": "2026-12-18T03:00:00Z", "host": "files-03", "cached_mb": 4100}
+{"sample": 5, "timestamp": "2026-12-18T04:00:00Z", "host": "files-03", "cached_mb": 5000}
+{"sample": 6, "timestamp": "2026-12-18T05:00:00Z", "host": "files-03", "cached_mb": 1500}

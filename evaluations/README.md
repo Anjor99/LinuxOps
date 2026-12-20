@@ -1,3 +1,0 @@
-﻿# Evaluations
-
-Shared evaluation framework.

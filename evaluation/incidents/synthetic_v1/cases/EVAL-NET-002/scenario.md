@@ -1,0 +1,17 @@
+# EVAL-NET-002 — DNS resolver unavailable
+
+## Incident
+Applications cannot reach dependencies by hostname, but direct IP connectivity works.
+
+## Host
+- Hostname: `app-02`
+- Platform: synthetic Linux host
+- Observation window: six sequential samples
+
+## Available evidence
+- `telemetry.jsonl`: host and process measurements.
+- `events.jsonl`: operational timeline.
+- `workload.log`: selected log and diagnostic excerpts.
+
+## Task
+Return the incident category, most likely root cause, supporting evidence, confidence, uncertainties, and next diagnostic checks. Use only supplied evidence. Do not invent measurements or claim certainty beyond what the evidence supports.

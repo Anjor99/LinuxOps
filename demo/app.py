@@ -1,1 +1,0 @@
-﻿"""LinuxOps demo entry point."""
